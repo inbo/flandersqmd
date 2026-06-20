@@ -4,7 +4,7 @@
 \alias{create_report}
 \title{Create a template for a \code{flandersqmd} report}
 \usage{
-create_report(path = ".", reportname, version = "main", shortname)
+create_report(path = ".", folder, version = "main", shortname)
 }
 \arguments{
 \item{path}{The folder in which to create the folder containing the report.
@@ -13,19 +13,19 @@ It also creates an RStudio project file in the report folder.
 When ran from RStudio, the project will be opened automatically in a new
 session.}
 
-\item{reportname}{The folder name of the report.
-The location of the folder \code{reportname} depends on the content of \code{path}.
+\item{folder}{The folder name of the report.
+The location of the folder \code{folder} depends on the content of \code{path}.
 When \code{path} is a \code{checklist::checklist} project, you will find the new report
-at \code{path/source/reportname}.
+at \code{path/source/folder}.
 When \code{path} is a \code{checklist::checklist} package, you will find the new report
-at \code{path/inst/reportname}.
-Otherwise you will find the new report at \code{path/reportname}.}
+at \code{path/inst/folder}.
+Otherwise you will find the new report at \code{path/folder}.}
 
-\item{version}{The version of the \code{flandersqmd-book} extension to use.
+\item{version}{The version of the \code{flandersqmd} extension to use.
 Defaults to \code{"main"}, which refers to the current version.}
 
 \item{shortname}{Deprecated.
-Use \code{reportname} instead.}
+Use \code{folder} instead.}
 }
 \description{
 Create a template for a \code{flandersqmd} report

@@ -5,17 +5,17 @@
 #'  It also creates an RStudio project file in the report folder.
 #'  When ran from RStudio, the project will be opened automatically in a new
 #'  session.
-#' @param reportname The folder name of the report.
-#' The location of the folder `reportname` depends on the content of `path`.
+#' @param folder The folder name of the report.
+#' The location of the folder `folder` depends on the content of `path`.
 #' When `path` is a `checklist::checklist` project, you will find the new report
-#' at `path/source/reportname`.
+#' at `path/source/folder`.
 #' When `path` is a `checklist::checklist` package, you will find the new report
-#' at `path/inst/reportname`.
-#' Otherwise you will find the new report at `path/reportname`.
-#' @param version The version of the `flandersqmd-book` extension to use.
+#' at `path/inst/folder`.
+#' Otherwise you will find the new report at `path/folder`.
+#' @param version The version of the `flandersqmd` extension to use.
 #' Defaults to `"main"`, which refers to the current version.
 #' @param shortname Deprecated.
-#' Use `reportname` instead.
+#' Use `folder` instead.
 #' @family utils
 #' @export
 #' @importFrom assertthat assert_that is.string noNA
@@ -25,20 +25,20 @@
 #' @importFrom gert git_find
 #' @importFrom quarto quarto_add_extension
 #' @importFrom utils citation toBibtex
-create_report <- function(path = ".", reportname, version = "main", shortname) {
-  if (missing(reportname) && !missing(shortname)) {
+create_report <- function(path = ".", folder, version = "main", shortname) {
+  if (missing(folder) && !missing(shortname)) {
     warning(
-      "`shortname` is deprecated, use `reportname` instead.",
+      "`shortname` is deprecated, use `folder` instead.",
       call. = FALSE,
       immediate. = TRUE
     )
-    reportname <- shortname
+    folder <- shortname
   }
   assert_that(is.string(path), noNA(path), is_dir(path))
-  assert_that(is.string(reportname), noNA(reportname))
+  assert_that(is.string(folder), noNA(folder))
   assert_that(is.string(version), noNA(version))
   assert_that(
-    grepl("^[a-z0-9_]+$", reportname),
+    grepl("^[a-z0-9_]+$", folder),
     msg = paste(
       "The report name folder may only contain lower case letters, digits and _"
     )
@@ -55,15 +55,13 @@ create_report <- function(path = ".", reportname, version = "main", shortname) {
   if (inherits(x, "checklist")) {
     path <- path(x$get_path, ifelse(x$package, "inst", "source"))
     dir_create(path)
-    output_dir <- path("..", "..", "output", reportname)
+    output_dir <- path("..", "..", "output", folder)
   } else {
-    output_dir <- path("output", reportname)
+    output_dir <- path("output", folder)
   }
   path <- normalizePath(path, mustWork = TRUE)
 
-  stopifnot(
-    "The report name folder already exists." = !is_dir(path(path, reportname))
-  )
+  stopifnot("The folder already exists." = !is_dir(path(path, folder)))
 
   # ask required information
   lang <- c(`nl-BE` = "Dutch", `en-GB` = "English", `fr-FR` = "French")
@@ -153,8 +151,8 @@ create_report <- function(path = ".", reportname, version = "main", shortname) {
     "      href: https://www.facebook.com/INBOVlaanderen/"
   ) -> yaml
 
-  dir_create(path(path, reportname))
-  writeLines(yaml, path(path, reportname, "_quarto.yml"))
+  dir_create(path(path, folder))
+  writeLines(yaml, path(path, folder, "_quarto.yml"))
   writeLines(
     text = c(
       "Version: 1.0",
@@ -175,13 +173,13 @@ create_report <- function(path = ".", reportname, version = "main", shortname) {
       "StripTrailingWhitespace: Yes",
       "LineEndingConversion: Posix"
     ),
-    con = path(path, reportname, reportname, ext = "Rproj")
+    con = path(path, folder, folder, ext = "Rproj")
   )
-  add_index(path(path, reportname))
-  add_abstract(path(path, reportname))
-  add_recommendations(path(path, reportname), lof = lof, lot = lot)
-  add_chapter(path(path, reportname))
-  add_bibliography(path(path, reportname))
+  add_index(path(path, folder))
+  add_abstract(path(path, folder))
+  add_recommendations(path(path, folder), lof = lof, lot = lot)
+  add_chapter(path(path, folder))
+  add_bibliography(path(path, folder))
   c(
     "/\\.quarto",
     "/\\.Rproj.user",
@@ -192,10 +190,10 @@ create_report <- function(path = ".", reportname, version = "main", shortname) {
     "output",
     "site_libs"
   ) |>
-    writeLines(path(path, reportname, ".gitignore"))
+    writeLines(path(path, folder, ".gitignore"))
 
   old_wd <- getwd()
-  setwd(path(path, reportname))
+  setwd(path(path, folder))
   paste0("inbo/flandersqmd-book@", version) |>
     quarto_add_extension(no_prompt = TRUE)
   setwd(old_wd)
@@ -205,7 +203,7 @@ create_report <- function(path = ".", reportname, version = "main", shortname) {
   ) {
     return(invisible(NULL))
   }
-  rstudioapi::openProject(path(path, reportname), newSession = TRUE)
+  rstudioapi::openProject(path(path, folder), newSession = TRUE)
 }
 
 #' @importFrom checklist ask_rightsholder_funder
