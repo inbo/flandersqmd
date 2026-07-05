@@ -112,6 +112,7 @@ autoqmd_prepare <- function(
     template = template,
     child_dir = child_dir,
     freeze = freeze,
+    template_deps = template_deps,
     delim = delim,
     quiet = quiet
   )
@@ -123,8 +124,6 @@ autoqmd_prepare <- function(
     start_marker = start_marker,
     end_marker = end_marker,
     page_break = page_break,
-    template = template,
-    template_deps = template_deps,
     quiet = quiet
   )
 
