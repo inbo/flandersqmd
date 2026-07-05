@@ -17,7 +17,6 @@
 #'   and files will only be regenerated if the template is newer.
 #' @param template_deps Optional character vector of file paths that are
 #'   explicit dependencies of the template (e.g. R scripts, data files).
-#'   Their modification times are included in the dependency stamp.
 #' @param delim Character vector of length 2 giving the opening and closing
 #'   delimiters used for template variables. Passed to `knitr::knit_expand`.
 #'   Defaults to `c("{{", "}}")`, which is convenient for Quarto templates and
@@ -27,9 +26,9 @@
 #' @details
 #' - Random names (default) are generated using 8-digit hexadecimal strings.
 #' - When `freeze` is used, existing files are not regenerated unless the
-#'  template has been modified since their last creation. This enables
-#'  incremental regeneration for long or expensive builds.
-#'  The template timestamp is checked against each corresponding file; if the
+#'  `template` or `template_deps` have been modified since their last creation.
+#'  This enables incremental regeneration for long or expensive builds.
+#'  The dependency timestamp is checked against each corresponding file; if the
 #'  file exists and is newer, it will be skipped.
 #'
 #' @return Invisibly returns a character vector with the paths of the generated
@@ -48,12 +47,20 @@
 #' my_species <- paste("Iris", levels(iris$Species))
 #'
 #' # Create child document for each species
+#' autoqmd_generate_children(
+#'   species = my_species,
+#'   label = gsub("\\s", ".", tolower(my_species)),
+#'   template = "_species_template.qmd",
+#'   child_dir = "child_qmd"
+#' )
+#'
 #' # Use freeze to keep child files with label names
 #' autoqmd_generate_children(
 #'   species = my_species,
 #'   label = gsub("\\s", ".", tolower(my_species)),
 #'   template = "_species_template.qmd",
 #'   child_dir = "child_qmd",
+#'   template_deps = c("R/load_species_data.R", "data/species_lookup.csv"),
 #'   freeze = "label"
 #' )
 #' }
@@ -85,12 +92,10 @@ autoqmd_generate_children <- function(
               file.exists(template))
   stopifnot("`template_deps` must be a path to dependency files." =
               is.null(template_deps) |
-              all(sapply(template_deps, assertthat::is.string))
-  )
+              all(sapply(template_deps, assertthat::is.string)))
   stopifnot("`template_deps` must be a path to dependency files." =
               is.null(template_deps) |
-              all(sapply(template_deps, file.exists))
-  )
+              all(sapply(template_deps, file.exists)))
   stopifnot("`delim` must be a character vector of length 2." =
               is.character(delim) && length(delim) == 2)
   stopifnot("`quiet` must be a scalar logical vector." =
