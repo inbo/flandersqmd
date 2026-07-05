@@ -109,7 +109,8 @@ Example: `_species_template.qmd`
 iris_spec_df <- iris[iris$Species == sub("Iris\\s", "", "{{species}}"), ]
 
 # Data analysis
-lm_results <- summary(lm(Sepal.Width ~ Sepal.Length, data = iris_spec_df))
+fit <- lm(Sepal.Width ~ Sepal.Length, data = iris_spec_df)
+lm_results <- summary(fit)
 
 # Get results
 slope <- round(lm_results$coefficients["Sepal.Length", "Estimate"], 3)
@@ -128,11 +129,15 @@ se: `r se`, p: `r p_val`).
 #| echo: false
 #| label: fig-corr-{{label}}
 #| fig-cap: "Association between sepal length and sepal width."
-library(ggplot2) # Data visualisation
-ggplot(iris_spec_df, aes(x = Sepal.Length, y = Sepal.Width)) +
-  geom_point() +
-  geom_smooth(method = "lm", formula = "y ~ x", se = TRUE) +
-  labs(x = "Sepal length", y = "Sepal width", title = "{{species}}")
+plot(
+  iris_spec_df$Sepal.Length,
+  iris_spec_df$Sepal.Width,
+  xlab = "Sepal length",
+  ylab = "Sepal width",
+  main = "{{species}}",
+  pch = 19
+)
+abline(fit, lwd = 2)
 ```
 ````
 
