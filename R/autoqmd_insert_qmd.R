@@ -20,10 +20,11 @@
 #' @param quiet Logical; if `TRUE`, suppresses messages.
 #'
 #' @details
-#' Dependency timestamps derived from `template` and
-#' `template_deps` are embedded as invisible HTML comments via
-#' [autoqmd_dependency_stamp()]. This ensures that Quarto's `freeze:` mechanism
-#' correctly detects when templates or dependencies have changed.
+#' Dependency timestamps derived from child file metadata (template and
+#' dependency paths provided to [autoqmd_generate_children()]) are embedded as
+#' invisible HTML comments via [autoqmd_dependency_stamp()].
+#' This ensures that Quarto's `freeze:` mechanism correctly detects when
+#' templates or dependencies have changed.
 #'
 #' @return Invisibly returns the modified lines of the target file.
 #'   The file is updated on disk.
@@ -47,12 +48,6 @@ autoqmd_insert_qmd <- function(
     "page_break must be NULL, 'newpage', or 'clearpage'." =
       is.null(page_break) || page_break %in% c("newpage", "clearpage")
   )
-  stopifnot(
-    "`template_deps` must be NULL or a character vector of file paths." =
-      is.null(template_deps) ||
-      (all(sapply(template_deps, assertthat::is.string)) &&
-       all(sapply(template_deps, file.exists)))
-  )
 
   # Read file
   lines <- readLines(target_file)
@@ -64,8 +59,38 @@ autoqmd_insert_qmd <- function(
     stop("Markers not found or malformed in QMD file: ", target_file)
   }
 
+  # Read metadata from all child files
+  metadata <- lapply(child_files, autoqmd_read_metadata)
+
+  # Compare templates
+  templates <- vapply(metadata, `[[`, character(1), "template")
+
+  if (length(unique(templates)) != 1) {
+    stop(
+      "Child files originate from different templates.",
+      call. = FALSE
+    )
+  }
+
+  # Compare dependency sets
+  dependency_sets <- lapply(metadata, function(x) sort(unique(x$dependencies)))
+
+  if (!all(vapply(
+    dependency_sets,
+    identical,
+    logical(1),
+    dependency_sets[[1]]
+  ))) {
+    stop(
+      "Child files originate from different templates or dependency sets.",
+      call. = FALSE
+    )
+  }
+
   # Generate dependency timestamps using the helper
-  timestamp_line <- autoqmd_dependency_stamp(c(template, template_deps))
+  timestamp_line <- autoqmd_dependency_stamp(
+    c(metadata[[1]]$template, metadata[[1]]$dependencies)
+  )
 
   # Build child includes
   if (!is.null(page_break)) {
