@@ -40,7 +40,7 @@
 #'
 #' @importFrom knitr knit_expand
 #' @importFrom assertthat is.string is.flag
-#' @importFrom yaml as.yaml
+#' @importFrom yaml as.yaml verbatim_logical
 #'
 #' @examples
 #' \dontrun{
@@ -137,11 +137,14 @@ autoqmd_generate_children <- function(
   # Metadata object
   metadata <- list(
     template = deps[1],
-    dependencies = deps
+    dependencies = deps,
+    freeze = !is.null(freeze)
   )
 
   # Convert to YAML
-  yaml_text <- yaml::as.yaml(metadata)
+  yaml_text <- yaml::as.yaml(
+    metadata, handlers = list(logical = yaml::verbatim_logical)
+  )
 
   # HTML comment block
   metadata_header <- c(
