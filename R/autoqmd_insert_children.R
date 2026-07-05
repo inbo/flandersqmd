@@ -39,10 +39,11 @@
 #' @param quiet Logical; if `TRUE`, suppresses messages.
 #'
 #' @details
-#' For `.qmd` files, dependency timestamps derived from `template` and
-#' `template_deps` are embedded as invisible HTML comments via
-#' [autoqmd_dependency_stamp()]. This ensures that Quarto's `freeze:` mechanism
-#' correctly detects when templates or dependencies have changed.
+#' Dependency timestamps derived from child file metadata (template and
+#' dependency paths provided to [autoqmd_generate_children()]) are embedded as
+#' invisible HTML comments via [autoqmd_dependency_stamp()].
+#' This ensures that Quarto's `freeze:` mechanism correctly detects when
+#' templates or dependencies have changed.
 #'
 #' @return Invisibly returns the modified lines of the target file.
 #'   The file is updated on disk.
@@ -66,6 +67,7 @@
 #'   label = gsub("\\s", ".", tolower(my_species)),
 #'   template = "_species_template.qmd",
 #'   child_dir = "child_qmd",
+#'   template_deps = c("R/load_species_data.R", "data/species_lookup.csv"),
 #'   freeze = "label"
 #' )
 #'
@@ -73,8 +75,6 @@
 #' autoqmd_insert_children(
 #'   target_file = "report.qmd",
 #'   child_files = out_files,
-#'   template = "_species_template.qmd",
-#'   template_deps = c("R/load_species_data.R", "data/species_lookup.csv"),
 #'   page_break = "newpage"
 #' )
 #'
