@@ -43,7 +43,8 @@
 #' dependency paths provided to [autoqmd_generate_children()]) are embedded as
 #' invisible HTML comments via [autoqmd_dependency_stamp()].
 #' For a `.qmd` target file, the time stamp is embedded in the `target_file`.
-#' For a `.y(a)ml` target file, the time stamp is embedded in the `child_files`.
+#' For a `.y(a)ml` target file, the time stamps are already embedded in the
+#' `child_files` via [autoqmd_generate_children()].
 #' This ensures that Quarto's `freeze:` mechanism correctly detects when
 #' templates or dependencies have changed.
 #'
