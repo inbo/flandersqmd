@@ -69,7 +69,8 @@ Dependency timestamps derived from child file metadata (template and
 dependency paths provided to \code{\link[=autoqmd_generate_children]{autoqmd_generate_children()}}) are embedded as
 invisible HTML comments via \code{\link[=autoqmd_dependency_stamp]{autoqmd_dependency_stamp()}}.
 For a \code{.qmd} target file, the time stamp is embedded in the \code{target_file}.
-For a \verb{.y(a)ml} target file, the time stamp is embedded in the \code{child_files}.
+For a \verb{.y(a)ml} target file, the time stamps are already embedded in the
+\code{child_files} via \code{\link[=autoqmd_generate_children]{autoqmd_generate_children()}}.
 This ensures that Quarto's \verb{freeze:} mechanism correctly detects when
 templates or dependencies have changed.
 }
