@@ -421,7 +421,7 @@ With `freeze = "label"`, each child document is uniquely identified by its label
 
 ### Interaction with dependency tracking
 
-When child documents are inserted into the main chapter, a dependency timestamp is added automatically:
+When child documents are inserted into a main QMD chapter, a dependency timestamp is added automatically:
 
 ```text
 <!-- DEPENDENCY-MTIME: _species_template.qmd 2025-12-17 09:55:22 -->
@@ -446,6 +446,9 @@ autoqmd_prepare(
   template_deps = c("R/load_species_data.R", "data/species_lookup.csv")
 )
 ```
+
+When the target file is a YAML file (see further), timestamps are only recorded as metadata in the child files.
+This ensures that Quarto's `freeze:` mechanism correctly detects when templates or dependencies have changed in both the QMD and YAML workflows.
 
 ### Freezing versus cleanup
 
