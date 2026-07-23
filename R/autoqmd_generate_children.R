@@ -121,7 +121,6 @@ autoqmd_generate_children <- function(
   }
 
   out_files <- file.path(child_dir, random_names)
-  template_mtime <- format(file.info(template)$mtime, "%Y-%m-%d %H:%M:%S")
 
   # Create child file metadata
   # Normalize paths
@@ -180,24 +179,8 @@ autoqmd_generate_children <- function(
 
     # Skip regeneration if freeze is active and file is up to date
     if (!is.null(freeze) && file.exists(out_file)) {
-      metadata <- autoqmd_read_metadata(out_file)
-      stored_times <- vapply(
-        c(list(metadata$template), metadata$dependencies),
-        `[[`,
-        character(1),
-        "mtime"
-      )
-      stored_paths <- vapply(
-        c(list(metadata$template), metadata$dependencies),
-        `[[`,
-        character(1),
-        "path"
-      )
-      current_times <- format(file.info(stored_paths)$mtime,
-                              "%Y-%m-%d %H:%M:%S")
-      up_to_date <- identical(stored_times, current_times)
-
-      if (up_to_date) {
+      existing_metadata <- autoqmd_read_metadata(out_file)
+      if (identical(metadata_header, existing_metadata)) {
         skipped <- skipped + 1
         next
       }
