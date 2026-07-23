@@ -135,9 +135,16 @@ autoqmd_generate_children <- function(
   deps <- unique(deps)
 
   # Metadata object
+  dep_info <- lapply(deps, function(x) {
+    list(
+      path = x,
+      mtime = as.character(file.info(x)$mtime)
+    )
+  })
+
   metadata <- list(
-    template = deps[1],
-    dependencies = deps,
+    template = dep_info[[1]],
+    dependencies = dep_info[-1],
     freeze = !is.null(freeze)
   )
 
@@ -173,8 +180,23 @@ autoqmd_generate_children <- function(
 
     # Skip regeneration if freeze is active and file is up to date
     if (!is.null(freeze) && file.exists(out_file)) {
-      file_mtime <- file.info(out_file)$mtime
-      if (!is.na(file_mtime) && file_mtime >= template_mtime) {
+      metadata <- autoqmd_read_metadata(out_file)
+      stored_times <- vapply(
+        c(list(metadata$template), metadata$dependencies),
+        `[[`,
+        character(1),
+        "mtime"
+      )
+      stored_paths <- vapply(
+        c(list(metadata$template), metadata$dependencies),
+        `[[`,
+        character(1),
+        "path"
+      )
+      current_times <- as.character(file.info(stored_paths)$mtime)
+      up_to_date <- identical(stored_times, current_times)
+
+      if (up_to_date) {
         skipped <- skipped + 1
         next
       }
