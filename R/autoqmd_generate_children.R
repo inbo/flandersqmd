@@ -121,7 +121,7 @@ autoqmd_generate_children <- function(
   }
 
   out_files <- file.path(child_dir, random_names)
-  template_mtime <- file.info(template)$mtime
+  template_mtime <- format(file.info(template)$mtime, "%Y-%m-%d %H:%M:%S")
 
   # Create child file metadata
   # Normalize paths
@@ -138,7 +138,7 @@ autoqmd_generate_children <- function(
   dep_info <- lapply(deps, function(x) {
     list(
       path = x,
-      mtime = as.character(file.info(x)$mtime)
+      mtime = format(file.info(x)$mtime, "%Y-%m-%d %H:%M:%S")
     )
   })
 
@@ -193,7 +193,8 @@ autoqmd_generate_children <- function(
         character(1),
         "path"
       )
-      current_times <- as.character(file.info(stored_paths)$mtime)
+      current_times <- format(file.info(stored_paths)$mtime,
+                              "%Y-%m-%d %H:%M:%S")
       up_to_date <- identical(stored_times, current_times)
 
       if (up_to_date) {
