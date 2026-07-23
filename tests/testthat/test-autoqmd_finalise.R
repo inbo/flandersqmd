@@ -19,7 +19,7 @@ test_that("autoqmd_finalise replaces section with default message", {
   # ----------------------------
   expected_msg <- c(
     "",
-    "> **Note:** The content below is automatically generated",
+    "> Any content between these markers is automatically generated",
     "> during rendering. Do not edit this part manually."
   )
   expect_equal(txt[(start_line + 1):(start_line + length(expected_msg))],
