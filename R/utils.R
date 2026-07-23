@@ -17,3 +17,25 @@ handle_validation_fail <- function(strict, ...) {
 
   NULL
 }
+
+
+#' Validate an autoqmd dependency entry
+#'
+#' Checks whether an object has the expected structure for a dependency
+#' recorded in autoqmd metadata. A valid dependency is a list containing
+#' scalar character elements named `path` and `modified`.
+#'
+#' @param x Object to validate.
+#'
+#' @return Logical scalar; `TRUE` if `x` is a valid dependency entry,
+#'   otherwise `FALSE`.
+#'
+#' @noRd
+is_dependency <- function(x) {
+  is.list(x) &&
+    all(c("path", "mtime") %in% names(x)) &&
+    is.character(x$path) &&
+    length(x$path) == 1 &&
+    is.character(x$mtime) &&
+    length(x$mtime) == 1
+}
