@@ -117,6 +117,7 @@ autoqmd_insert_children <- function(
 
   # Get file extension
   ext <- tolower(tools::file_ext(target_file))
+  if (ext == "yaml") ext <- "yml"
 
   # Insert child files
   switch(
@@ -130,14 +131,6 @@ autoqmd_insert_children <- function(
       quiet = quiet
     ),
     "yml" = autoqmd_insert_yaml(
-      target_file = target_file,
-      child_files = child_files,
-      child_labels = child_labels,
-      start_marker = start_marker,
-      end_marker = end_marker,
-      quiet = quiet
-    ),
-    "yaml" = autoqmd_insert_yaml(
       target_file = target_file,
       child_files = child_files,
       child_labels = child_labels,
