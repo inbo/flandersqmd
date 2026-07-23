@@ -186,7 +186,8 @@ autoqmd_generate_children <- function(
       )
       existing_metadata_header <- c(
         "<!-- autoqmd:",
-        trimws(strsplit(yaml_text, "\n", fixed = TRUE)[[1]], which = "right"),
+        trimws(strsplit(existing_yaml_text, "\n", fixed = TRUE)[[1]],
+               which = "right"),
         "-->",
         ""
       )
