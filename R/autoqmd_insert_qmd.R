@@ -64,7 +64,11 @@ autoqmd_insert_qmd <- function(
   metadata <- lapply(child_files, autoqmd_read_metadata)
 
   # Compare templates
-  templates <- vapply(metadata, `[[`, character(1), "template")
+  templates <- vapply(
+    metadata,
+    function(x) x$template$path,
+    character(1)
+  )
 
   if (length(unique(templates)) != 1) {
     stop(
@@ -74,7 +78,12 @@ autoqmd_insert_qmd <- function(
   }
 
   # Compare dependency sets
-  dependency_sets <- lapply(metadata, function(x) sort(unique(x$dependencies)))
+  dependency_sets <- lapply(
+    metadata,
+    function(x) {
+      vapply(x$dependencies, function(y) y$path, character(1))
+    }
+  )
 
   if (!all(vapply(
     dependency_sets,
@@ -90,7 +99,7 @@ autoqmd_insert_qmd <- function(
 
   # Generate dependency timestamps using the helper
   timestamp_line <- autoqmd_dependency_stamp(
-    c(metadata[[1]]$template, metadata[[1]]$dependencies)
+    c(unique(templates), unique(dependency_sets)[[1]])
   )
 
   # Build child includes

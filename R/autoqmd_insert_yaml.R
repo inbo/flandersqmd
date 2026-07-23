@@ -56,7 +56,11 @@ autoqmd_insert_yaml <- function(
   metadata <- lapply(child_files, autoqmd_read_metadata)
 
   # Compare templates
-  templates <- vapply(metadata, `[[`, character(1), "template")
+  templates <- vapply(
+    metadata,
+    function(x) x$template$path,
+    character(1)
+  )
 
   if (length(unique(templates)) != 1) {
     stop(
@@ -66,7 +70,12 @@ autoqmd_insert_yaml <- function(
   }
 
   # Compare dependency sets
-  dependency_sets <- lapply(metadata, function(x) sort(unique(x$dependencies)))
+  dependency_sets <- lapply(
+    metadata,
+    function(x) {
+      vapply(x$dependencies, function(y) y$path, character(1))
+    }
+  )
 
   if (!all(vapply(
     dependency_sets,
@@ -78,19 +87,6 @@ autoqmd_insert_yaml <- function(
       "Child files originate from different templates or dependency sets.",
       call. = FALSE
     )
-  }
-
-  # Generate dependency timestamps using the helper
-  timestamp_line <- autoqmd_dependency_stamp(
-    c(metadata[[1]]$template, metadata[[1]]$dependencies)
-  )
-
-  # Add time stamps to child files
-  for (i in seq_along(child_files)) {
-    child_file <- child_files[i]
-    child_lines <- readLines(child_file)
-    child_lines_new <- c(timestamp_line, "", child_lines)
-    writeLines(child_lines_new, child_file)
   }
 
   # Read file
