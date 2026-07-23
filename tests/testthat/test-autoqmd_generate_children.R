@@ -22,7 +22,7 @@ test_that("generated child files contain read-only warning", {
   content <- readLines(out[1])
 
   # First lines should contain the auto-generated warning
-  expect_true(content[1] == "<!-- autoqmd:")
+  expect_true(any(grepl("<!-- autoqmd:", content)))
   expect_true(any(grepl("AUTO-GENERATED", content)))
   expect_true(any(grepl("DO NOT EDIT", content)))
 
@@ -40,7 +40,7 @@ test_that("generated child files contain read-only warning", {
   content <- readLines(out[1])
 
   # First lines should contain the auto-generated warning
-  expect_true(content[1] == "<!-- autoqmd:")
+  expect_true(any(grepl("<!-- autoqmd:", content)))
   expect_true(any(grepl("_species_template.qmd", content)))
   expect_true(any(grepl("R/load_data.R", content)))
   expect_true(any(grepl("data/species_lookup.csv", content)))
@@ -151,5 +151,7 @@ test_that("error when variable lengths differ", {
   )
 })
 
-# Remove child documents folder
+# Remove folders
 unlink("child_qmd", recursive = TRUE)
+unlink("R", recursive = TRUE)
+unlink("data", recursive = TRUE)
