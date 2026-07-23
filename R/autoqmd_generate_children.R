@@ -179,8 +179,19 @@ autoqmd_generate_children <- function(
 
     # Skip regeneration if freeze is active and file is up to date
     if (!is.null(freeze) && file.exists(out_file)) {
+      # Get existing metadata and convert to html block
       existing_metadata <- autoqmd_read_metadata(out_file)
-      if (identical(metadata_header, existing_metadata)) {
+      existing_yaml_text <- yaml::as.yaml(
+        existing_metadata, handlers = list(logical = yaml::verbatim_logical)
+      )
+      existing_metadata_header <- c(
+        "<!-- autoqmd:",
+        trimws(strsplit(yaml_text, "\n", fixed = TRUE)[[1]], which = "right"),
+        "-->",
+        ""
+      )
+
+      if (identical(metadata_header, existing_metadata_header)) {
         skipped <- skipped + 1
         next
       }
