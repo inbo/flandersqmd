@@ -71,16 +71,7 @@ autoqmd_read_metadata <- function(child_file, strict = TRUE) {
   )
 
   # Validate metadata
-  valid <-
-    is.list(metadata) &&
-    all(c("template", "dependencies", "freeze") %in% names(metadata)) &&
-    is_dependency(metadata$template) &&
-    is.list(metadata$dependencies) &&
-    all(vapply(metadata$dependencies, is_dependency, logical(1))) &&
-    is.logical(metadata$freeze) &&
-    length(metadata$freeze) == 1
-
-  if (!valid) {
+  if (!is_autoqmd_metadata(metadata)) {
     return(handle_validation_fail(
       strict,
       "Malformed autoqmd metadata in: ",
