@@ -31,8 +31,13 @@
 autoqmd_read_metadata <- function(child_file, strict = TRUE) {
   stopifnot(
     "`child_file` must be a path to an existing file." =
-      assertthat::is.string(child_file),
-    file.exists(child_file),
+      assertthat::is.string(child_file)
+  )
+  stopifnot(
+    "`child_file` must be a path to an existing file." =
+      file.exists(child_file)
+  )
+  stopifnot(
     "`strict` must be a scalar logical vector." =
       assertthat::is.flag(strict)
   )
