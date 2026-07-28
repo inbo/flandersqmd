@@ -1,3 +1,18 @@
+test_that("NULL or empty input returns a timestamp-only dependency stamp", {
+  for (x in list(NULL, character(0))) {
+    res <- autoqmd_dependency_stamp(x)
+
+    expect_type(res, "character")
+    expect_length(res, 1)
+
+    expect_match(
+      res,
+      paste("^<!-- DEPENDENCY-MTIME: [0-9]{4}-[0-9]{2}-[0-9]{2}",
+            "[0-9]{2}:[0-9]{2}:[0-9]{2} -->$")
+    )
+  }
+})
+
 test_that("single file input returns a dependency stamp", {
   skip_if_not(file.exists("_species_template.qmd"))
 
