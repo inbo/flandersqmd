@@ -9,12 +9,8 @@ test_that("valid autoqmd metadata is read correctly", {
     "template:",
     "  path: my_path/my_template.qmd",
     "  mtime: 2026-07-05 17:58:31",
-    "dependencies:",
-    "  - path: my_path/R/load_data.R",
-    "    mtime: 2026-07-28 18:00:31",
-    "  - path: my_path/data/my_data.csv",
-    "    mtime: 2026-07-28 18:00:31",
-    "freeze: true",
+    "dependencies: []",
+    "freeze: false",
     "-->",
     "",
     "# Heading"
@@ -27,10 +23,42 @@ test_that("valid autoqmd metadata is read correctly", {
   expect_type(res, "list")
   expect_identical(res$template$path, "my_path/my_template.qmd")
   expect_identical(res$template$mtime, "2026-07-05 17:58:31")
+  expect_identical(res$dependencies, list())
+  expect_identical(res$freeze, FALSE)
+
+  # Create file and add metadata
+  f2 <- "test-autoqmd_read_metadata-valid2.qmd"
+  on.exit(unlink(f2), add = TRUE)
+
+  writeLines(c(
+    "",
+    "<!-- autoqmd:",
+    "template:",
+    "  path: my_path/my_template.qmd",
+    "  mtime: 2026-07-05 17:58:31",
+    "dependencies:",
+    "  - path: my_path/R/load_data.R",
+    "    mtime: 2026-07-28 18:00:31",
+    "  - path: my_path/data/my_data.csv",
+    "    mtime: 2026-07-28 18:00:31",
+    "freeze: true",
+    "-->",
+    "",
+    "# Heading"
+  ), f2)
+
+  # Read metadata
+  res <- autoqmd_read_metadata(f2)
+
+  # Test output
+  expect_type(res, "list")
+  expect_identical(res$template$path, "my_path/my_template.qmd")
+  expect_identical(res$template$mtime, "2026-07-05 17:58:31")
   expect_identical(res$dependencies[[1]]$path, "my_path/R/load_data.R")
   expect_identical(res$dependencies[[1]]$mtime, "2026-07-28 18:00:31")
   expect_identical(res$dependencies[[2]]$path, "my_path/data/my_data.csv")
   expect_identical(res$dependencies[[2]]$mtime, "2026-07-28 18:00:31")
+  expect_identical(res$freeze, TRUE)
 })
 
 
