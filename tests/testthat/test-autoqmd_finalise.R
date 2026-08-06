@@ -68,13 +68,13 @@ test_that("autoqmd_finalise validates input arguments", {
   # target_files not string
   expect_error(
     autoqmd_finalise(target_files = 123),
-    "`target_files` must be a path"
+    "`target_files` must contain strings of the full paths to Quarto files."
   )
 
   # target_files do not exist
   expect_error(
     autoqmd_finalise(target_files = "nonexistent.qmd"),
-    "`target_files` must be a path"
+    "At least one file specified by `target_files` does not exist."
   )
 
   # message not character

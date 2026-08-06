@@ -7,7 +7,8 @@
 #' documents. These entries can be used, for example, in website sidebars or
 #' navigation menus.
 #'
-#' @param target_file Path to the YAML file to modify (`.yml`, `.yaml`).
+#' @param target_file Character string. Full path to the YAML file
+#'   (`.yml`, `.yaml`) to modify, including the file name.
 #' @param child_files Character vector of file paths to include.
 #' @param child_labels Optional character vector of labels corresponding to
 #'   `child_files`. If `NULL`, labels are derived from the filenames.

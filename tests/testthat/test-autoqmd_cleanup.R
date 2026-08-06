@@ -76,7 +76,7 @@ test_that("autoqmd_cleanup validates input arguments", {
   # target_file not a string
   expect_error(
     autoqmd_cleanup(target_file = 123, message = "msg"),
-    "`target_file` must be a path"
+    "`target_file` must be a string of the full path to a Quarto file."
   )
 
   # message not character
@@ -88,7 +88,7 @@ test_that("autoqmd_cleanup validates input arguments", {
   # target_file does not exist
   expect_error(
     autoqmd_cleanup(target_file = "nonexistent.qmd", message = "msg"),
-    "`target_file` must be a path"
+    "The file specified by `target_file` does not exist."
   )
 })
 

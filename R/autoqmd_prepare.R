@@ -8,8 +8,8 @@
 #'   `knitr::knit_expand`. Each position across vectors represents
 #'   one document to generate.
 #' @param template Path to a Quarto template (`.qmd`) file to expand.
-#' @param target_file Path to the Quarto file to modify. Supported file types
-#'   are `.qmd`, `.yml`, and `.yaml`.
+#' @param target_file Full path to the Quarto file to modify, including the file
+#'   name. Supported file types are `.qmd`, `.yml`, and `.yaml`.
 #' @param child_dir Directory where the generated files should be written.
 #'   The directory is created if it does not exist.
 #'
