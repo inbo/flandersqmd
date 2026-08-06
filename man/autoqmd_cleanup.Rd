@@ -12,7 +12,9 @@ autoqmd_cleanup(
 )
 }
 \arguments{
-\item{target_file}{Character string. Path to the QMD file to modify.}
+\item{target_file}{Character string. Full path to the Quarto file to modify,
+including the file name.
+Supported file types are \code{.qmd}, \code{.yml}, and \code{.yaml}.}
 
 \item{message}{Character vector. The message to insert between the start
 and end markers. Each element of the vector is written as a separate line.

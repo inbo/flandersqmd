@@ -15,10 +15,12 @@ autoqmd_insert_children(
 )
 }
 \arguments{
-\item{target_file}{Path to the Quarto file to modify. Supported file types
-are \code{.qmd}, \code{.yml}, and \code{.yaml}.}
+\item{target_file}{Character string. Full path to the Quarto file to modify,
+including the file name.
+Supported file types are \code{.qmd}, \code{.yml}, and \code{.yaml}.}
 
-\item{child_files}{Character vector of file paths to include.}
+\item{child_files}{Character vector of full file paths to include,
+including the file names.}
 
 \item{child_labels}{Optional character vector of labels corresponding to
 \code{child_files}. These are used in YAML outputs (e.g., Quarto website

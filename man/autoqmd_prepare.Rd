@@ -24,10 +24,11 @@ autoqmd_prepare(
 \code{knitr::knit_expand}. Each position across vectors represents
 one document to generate.}
 
-\item{template}{Path to a Quarto template (\code{.qmd}) file to expand.}
+\item{template}{Full path to a Quarto template (\code{.qmd}) file to expand,
+including the file name.}
 
-\item{target_file}{Path to the Quarto file to modify. Supported file types
-are \code{.qmd}, \code{.yml}, and \code{.yaml}.}
+\item{target_file}{Full path to the Quarto file to modify, including the file
+name. Supported file types are \code{.qmd}, \code{.yml}, and \code{.yaml}.}
 
 \item{child_dir}{Directory where the generated files should be written.
 The directory is created if it does not exist.}

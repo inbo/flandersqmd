@@ -7,7 +7,9 @@
 autoqmd_finalise(target_files, message = "default", child_dirs_rm = NULL, ...)
 }
 \arguments{
-\item{target_files}{Character vector. Paths to QMD files to update.}
+\item{target_files}{Character vector. Full path to the Quarto files to
+modify, including the file name.
+Supported file types are \code{.qmd}, \code{.yml}, and \code{.yaml}.}
 
 \item{message}{Character vector. The message to insert between the start
 and end markers. Each element of the vector is written as a separate line.

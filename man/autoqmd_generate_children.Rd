@@ -19,7 +19,8 @@ autoqmd_generate_children(
 \code{knitr::knit_expand}. Each position across vectors represents
 one document to generate.}
 
-\item{template}{Path to a Quarto template (\code{.qmd}) file to expand.}
+\item{template}{Full path to a Quarto template (\code{.qmd}) file to expand,
+including the file name.}
 
 \item{child_dir}{Directory where the generated files should be written.
 The directory is created if it does not exist.}
@@ -29,8 +30,9 @@ whose values will be used for deterministic file names.
 If provided, filenames will be of the form \code{"<value>.qmd"},
 and files will only be regenerated if the template is newer.}
 
-\item{template_deps}{Optional character vector of file paths that are
-explicit dependencies of the template (e.g. R scripts, data files).}
+\item{template_deps}{Optional character vector of full file paths that are
+explicit dependencies of the template (e.g. R scripts, data files),
+including the file names.}
 
 \item{delim}{Character vector of length 2 giving the opening and closing
 delimiters used for template variables. Passed to \code{knitr::knit_expand}.
