@@ -1,3 +1,18 @@
+test_that("NULL or empty input returns a timestamp-only dependency stamp", {
+  for (x in list(NULL, character(0))) {
+    res <- autoqmd_dependency_stamp(x)
+
+    expect_type(res, "character")
+    expect_length(res, 1)
+
+    expect_match(
+      res,
+      paste("^<!-- DEPENDENCY-MTIME: [0-9]{4}-[0-9]{2}-[0-9]{2}",
+            "[0-9]{2}:[0-9]{2}:[0-9]{2} -->$")
+    )
+  }
+})
+
 test_that("single file input returns a dependency stamp", {
   skip_if_not(file.exists("_species_template.qmd"))
 
@@ -62,7 +77,7 @@ test_that("wrong input types are rejected", {
   # file must be character
   expect_error(
     autoqmd_dependency_stamp(123),
-    "`file` must be one or more file paths"
+    "`file` must contain character strings of the full paths to files."
   )
 
   # quiet must be scalar logical

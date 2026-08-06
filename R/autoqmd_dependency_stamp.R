@@ -3,7 +3,7 @@
 #' Collect modification times (`mtime`) of one or more files and return
 #' them as a single dependency stamp comment.
 #'
-#' @param file Character vector of file paths.
+#' @param file Character vector of full file paths, including the file name.
 #' @param quiet Logical; if TRUE suppress warnings about missing files.
 #'
 #' @return A single string: an HTML comment with dependency `mtimes`.
@@ -24,8 +24,10 @@
 
 autoqmd_dependency_stamp <- function(file = NULL, quiet = FALSE) {
   # Validation
-  stopifnot("`file` must be one or more file paths." =
-              all(sapply(file, assertthat::is.string)))
+  stopifnot(
+    "`file` must contain character strings of the full paths to files." =
+      all(sapply(file, assertthat::is.string))
+  )
   stopifnot("`quiet` must be a scalar logical vector." =
               assertthat::is.flag(quiet))
 

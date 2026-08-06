@@ -7,7 +7,7 @@
 autoqmd_dependency_stamp(file = NULL, quiet = FALSE)
 }
 \arguments{
-\item{file}{Character vector of file paths.}
+\item{file}{Character vector of full file paths, including the file name.}
 
 \item{quiet}{Logical; if TRUE suppress warnings about missing files.}
 }

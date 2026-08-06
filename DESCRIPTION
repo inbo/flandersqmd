@@ -1,6 +1,6 @@
 Package: flandersqmd
 Title: Auxiliary Function for the Flandersqmd Quarto Extensions
-Version: 0.0.5
+Version: 0.0.6
 Authors@R: c(
     person("Thierry", "Onkelinx", , "thierry.onkelinx@inbo.be", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-8804-4216", affiliation = "Research Institute for Nature and Forest (INBO)")),
@@ -33,8 +33,8 @@ Suggests:
 VignetteBuilder: 
     quarto
 Additional_repositories: https://inbo.r-universe.dev
-Config/checklist/communities: inbo
-Config/checklist/keywords: corporate identity; quarto; inbo_version
+Config/citeme/communities: inbo
+Config/citeme/keywords: corporate identity; quarto; inbo_version
 Config/Needs/website: quarto
 Config/roxygen2/version: 8.0.0
 Config/testthat/edition: 3

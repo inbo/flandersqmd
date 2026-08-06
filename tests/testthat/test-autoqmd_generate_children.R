@@ -1,3 +1,12 @@
+# Create explicit template dependency files
+template_deps <- c(
+  "R/load_data.R",
+  "data/species_lookup.csv"
+)
+dir.create("R", showWarnings = FALSE)
+dir.create("data", showWarnings = FALSE)
+file.create(template_deps)
+
 test_that("generated child files contain read-only warning", {
   species <- paste("Iris", levels(iris$Species))
   labels  <- gsub("\\s", ".", tolower(species))
@@ -13,6 +22,29 @@ test_that("generated child files contain read-only warning", {
   content <- readLines(out[1])
 
   # First lines should contain the auto-generated warning
+  expect_true(any(grepl("<!-- autoqmd:", content)))
+  expect_true(any(grepl("AUTO-GENERATED", content)))
+  expect_true(any(grepl("DO NOT EDIT", content)))
+
+  # Test metadata
+  out <- autoqmd_generate_children(
+    species   = species,
+    label     = labels,
+    template  = "_species_template.qmd",
+    child_dir = "child_qmd",
+    freeze = "label",
+    template_deps = template_deps,
+    quiet     = TRUE
+  )
+
+  content <- readLines(out[1])
+
+  # First lines should contain the auto-generated warning
+  expect_true(any(grepl("<!-- autoqmd:", content)))
+  expect_true(any(grepl("_species_template.qmd", content)))
+  expect_true(any(grepl("R/load_data.R", content)))
+  expect_true(any(grepl("data/species_lookup.csv", content)))
+  expect_true(any(grepl("freeze: true", content)))
   expect_true(any(grepl("AUTO-GENERATED", content)))
   expect_true(any(grepl("DO NOT EDIT", content)))
 })
@@ -119,5 +151,7 @@ test_that("error when variable lengths differ", {
   )
 })
 
-# Remove child documents folder
+# Remove folders
 unlink("child_qmd", recursive = TRUE)
+unlink("R", recursive = TRUE)
+unlink("data", recursive = TRUE)

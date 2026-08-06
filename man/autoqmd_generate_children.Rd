@@ -9,6 +9,7 @@ autoqmd_generate_children(
   template,
   child_dir,
   freeze = NULL,
+  template_deps = NULL,
   delim = c("{{", "}}"),
   quiet = FALSE
 )
@@ -18,7 +19,8 @@ autoqmd_generate_children(
 \code{knitr::knit_expand}. Each position across vectors represents
 one document to generate.}
 
-\item{template}{Path to a Quarto template (\code{.qmd}) file to expand.}
+\item{template}{Full path to a Quarto template (\code{.qmd}) file to expand,
+including the file name.}
 
 \item{child_dir}{Directory where the generated files should be written.
 The directory is created if it does not exist.}
@@ -27,6 +29,10 @@ The directory is created if it does not exist.}
 whose values will be used for deterministic file names.
 If provided, filenames will be of the form \code{"<value>.qmd"},
 and files will only be regenerated if the template is newer.}
+
+\item{template_deps}{Optional character vector of full file paths that are
+explicit dependencies of the template (e.g. R scripts, data files),
+including the file names.}
 
 \item{delim}{Character vector of length 2 giving the opening and closing
 delimiters used for template variables. Passed to \code{knitr::knit_expand}.
@@ -49,9 +55,9 @@ if \code{freeze} is specified, a name derived from the provided variable.
 \itemize{
 \item Random names (default) are generated using 8-digit hexadecimal strings.
 \item When \code{freeze} is used, existing files are not regenerated unless the
-template has been modified since their last creation. This enables
-incremental regeneration for long or expensive builds.
-The template timestamp is checked against each corresponding file; if the
+\code{template} or \code{template_deps} have been modified since their last creation.
+This enables incremental regeneration for long or expensive builds.
+The dependency timestamp is checked against each corresponding file; if the
 file exists and is newer, it will be skipped.
 }
 }
@@ -60,12 +66,20 @@ file exists and is newer, it will be skipped.
 my_species <- paste("Iris", levels(iris$Species))
 
 # Create child document for each species
+autoqmd_generate_children(
+  species = my_species,
+  label = gsub("\\\\s", ".", tolower(my_species)),
+  template = "_species_template.qmd",
+  child_dir = "child_qmd"
+)
+
 # Use freeze to keep child files with label names
 autoqmd_generate_children(
   species = my_species,
   label = gsub("\\\\s", ".", tolower(my_species)),
   template = "_species_template.qmd",
   child_dir = "child_qmd",
+  template_deps = c("R/load_species_data.R", "data/species_lookup.csv"),
   freeze = "label"
 )
 }
