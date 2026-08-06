@@ -8,15 +8,17 @@
 #' @param ... Named vectors or list of variables of equal length, passed to
 #'   `knitr::knit_expand`. Each position across vectors represents
 #'   one document to generate.
-#' @param template Path to a Quarto template (`.qmd`) file to expand.
+#' @param template Full path to a Quarto template (`.qmd`) file to expand,
+#'   including the file name.
 #' @param child_dir Directory where the generated files should be written.
 #'   The directory is created if it does not exist.
 #' @param freeze Optional string giving the name of a variable in `...`
 #'   whose values will be used for deterministic file names.
 #'   If provided, filenames will be of the form `"<value>.qmd"`,
 #'   and files will only be regenerated if the template is newer.
-#' @param template_deps Optional character vector of file paths that are
-#'   explicit dependencies of the template (e.g. R scripts, data files).
+#' @param template_deps Optional character vector of full file paths that are
+#'   explicit dependencies of the template (e.g. R scripts, data files),
+#'   including the file names.
 #' @param delim Character vector of length 2 giving the opening and closing
 #'   delimiters used for template variables. Passed to `knitr::knit_expand`.
 #'   Defaults to `c("{{", "}}")`, which is convenient for Quarto templates and
@@ -86,16 +88,21 @@ autoqmd_generate_children <- function(
               length(unique(lens)) == 1)
   n <- lens[1]
 
-  stopifnot("`template` must be a path to a Quarto template." =
-              assertthat::is.string(template))
-  stopifnot("`template` must be a path to a Quarto template." =
+  stopifnot(
+    "`template` must be a string of the full path to a Quarto template." =
+      assertthat::is.string(template)
+  )
+  stopifnot("The file specified by `template` does not exist." =
               file.exists(template))
-  stopifnot("`template_deps` must be a path to dependency files." =
-              is.null(template_deps) |
-              all(sapply(template_deps, assertthat::is.string)))
-  stopifnot("`template_deps` must be a path to dependency files." =
-              is.null(template_deps) |
-              all(sapply(template_deps, file.exists)))
+
+  stopifnot(
+    "`template_deps` must be the full path to dependency files." =
+      is.null(template_deps) | all(sapply(template_deps, assertthat::is.string))
+  )
+  stopifnot(
+    "At least one file specified by `template_deps` does not exist." =
+      is.null(template_deps) | all(sapply(template_deps, file.exists))
+  )
   stopifnot("`delim` must be a character vector of length 2." =
               is.character(delim) && length(delim) == 2)
   stopifnot("`quiet` must be a scalar logical vector." =

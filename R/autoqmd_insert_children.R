@@ -26,7 +26,8 @@
 #' @param target_file Character string. Full path to the Quarto file to modify,
 #'   including the file name.
 #'   Supported file types are `.qmd`, `.yml`, and `.yaml`.
-#' @param child_files Character vector of file paths to include.
+#' @param child_files Character vector of full file paths to include,
+#'   including the file names.
 #' @param child_labels Optional character vector of labels corresponding to
 #'   `child_files`. These are used in YAML outputs (e.g., Quarto website
 #'   sidebars). If `NULL`, labels are derived from the filenames.
@@ -107,9 +108,9 @@ autoqmd_insert_children <- function(
   )
   stopifnot("The file specified by `target_file` does not exist." =
               file.exists(target_file))
-  stopifnot("`child_files` must be a path to child files to include." =
+  stopifnot("`child_files` must be the full path to child files to include." =
               all(sapply(child_files, assertthat::is.string)))
-  stopifnot("`child_files` must be a path to child files to include." =
+  stopifnot("At least one file specified by `child_files` does not exist." =
               all(sapply(child_files, file.exists)))
   stopifnot("`start_marker` must be a scalar character vector." =
               assertthat::is.string(start_marker))

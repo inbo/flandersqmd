@@ -77,7 +77,7 @@ test_that("wrong input types are rejected", {
   # file must be character
   expect_error(
     autoqmd_dependency_stamp(123),
-    "`file` must be one or more file paths"
+    "`file` must contain character strings of the full paths to files."
   )
 
   # quiet must be scalar logical
