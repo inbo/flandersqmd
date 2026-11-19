@@ -16,7 +16,7 @@ contact:
   affiliation: Research Institute for Nature and Forest (INBO)
   orcid: 0000-0001-8804-4216
 doi: ~
-license: GPL-3.0
+license: GPL-3.0-only
 repository-code: https://github.com/inbo/flandersqmd/
 type: software
 abstract: "Prepare new documents using the Flandersqmd extensions."
