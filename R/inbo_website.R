@@ -14,7 +14,7 @@ inbo_website <- function(path = ".") {
     "no `_quarto.yml` found in `path`" = is_file(path(path, "_quarto.yml"))
   )
   assert_that(requireNamespace("quarto", quietly = TRUE))
-  system.file("generic_template/cc_by_4_0.md", package = "checklist") |>
+  system.file("licenses/cc_by_4_0.md", package = "citeme") |>
     file.copy("LICENSE.md", overwrite = FALSE)
   cit <- citation_meta$new(path)
   if (
