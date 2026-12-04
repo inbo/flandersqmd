@@ -1,26 +1,20 @@
 {
-  "title": "flandersqmd: Auxiliary Function for the Flandersqmd Quarto Extensions",
-  "version": "0.0.5",
-  "license": "GPL-3.0",
-  "upload_type": "software",
-  "description": "<p>Prepare new documents using the Flandersqmd extensions.<\/p>",
-  "keywords": [
-    "corporate identity",
-    "quarto",
-    "inbo_version"
-  ],
   "access_right": "open",
-  "language": "eng",
+  "communities": [
+    {
+      "identifier": "inbo"
+    }
+  ],
   "contributors": [
     {
       "name": "Onkelinx, Thierry",
       "affiliation": "Research Institute for Nature and Forest (INBO)",
       "orcid": "0000-0001-8804-4216",
-      "type": "contactperson"
+      "type": "ContactPerson"
     },
     {
       "name": "Research Institute for Nature and Forest (INBO)",
-      "type": "rightsholder"
+      "type": "RightsHolder"
     }
   ],
   "creators": [
@@ -30,10 +24,16 @@
       "orcid": "0000-0001-8804-4216"
     }
   ],
-  "communities": [
-    {
-      "identifier": "inbo"
-    }
+  "description": "<p>Prepare new documents using the Flandersqmd extensions.<\/p>",
+  "keywords": [
+    "corporate identity",
+    "quarto",
+    "inbo_version"
   ],
-  "publisher": "Research Institute for Nature and Forest (INBO)"
+  "language": "eng",
+  "license": "gpl-3.0-only",
+  "publisher": "Research Institute for Nature and Forest (INBO)",
+  "title": "flandersqmd: Auxiliary Function for the Flandersqmd Quarto Extensions",
+  "upload_type": "software",
+  "version": "0.0.6"
 }

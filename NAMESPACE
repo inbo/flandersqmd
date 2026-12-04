@@ -14,43 +14,56 @@ export(get_branches_tags)
 export(inbo_website)
 export(insert_missing_metadata)
 export(post_render)
-importFrom(assertthat,assert_that)
-importFrom(assertthat,has_name)
-importFrom(assertthat,is.count)
-importFrom(assertthat,is.flag)
-importFrom(assertthat,is.number)
-importFrom(assertthat,is.string)
-importFrom(assertthat,noNA)
-importFrom(checklist,ask_rightsholder_funder)
+importFrom(assertthat,
+  assert_that,
+  has_name,
+  is.count,
+  is.flag,
+  is.number,
+  is.string,
+  noNA
+)
 importFrom(checklist,read_checklist)
-importFrom(citeme,add_individual)
-importFrom(citeme,ask_yes_no)
-importFrom(citeme,citation_meta)
-importFrom(citeme,inbo_org_list)
-importFrom(citeme,individual2df)
-importFrom(citeme,menu_first)
-importFrom(citeme,select_individual)
-importFrom(fs,dir_create)
-importFrom(fs,dir_delete)
-importFrom(fs,dir_ls)
-importFrom(fs,file_delete)
-importFrom(fs,file_exists)
-importFrom(fs,file_move)
-importFrom(fs,is_dir)
-importFrom(fs,is_file)
-importFrom(fs,path)
-importFrom(fs,path_rel)
+importFrom(citeme,
+  add_individual,
+  ask_yes_no,
+  citation_meta,
+  inbo_org_list,
+  individual2df,
+  menu_first,
+  select_individual
+)
+importFrom(fs,
+  dir_create,
+  dir_delete,
+  dir_ls,
+  file_delete,
+  file_exists,
+  file_move,
+  is_dir,
+  is_file,
+  path,
+  path_rel
+)
 importFrom(gert,git_find)
 importFrom(gh,gh)
-importFrom(pdftools,pdf_convert)
-importFrom(pdftools,pdf_subset)
-importFrom(quarto,quarto_add_extension)
-importFrom(quarto,quarto_inspect)
+importFrom(pdftools,
+  pdf_convert,
+  pdf_subset
+)
+importFrom(quarto,
+  quarto_add_extension,
+  quarto_inspect
+)
 importFrom(stats,setNames)
-importFrom(utils,citation)
-importFrom(utils,head)
-importFrom(utils,tail)
-importFrom(utils,toBibtex)
-importFrom(utils,zip)
-importFrom(yaml,read_yaml)
-importFrom(yaml,write_yaml)
+importFrom(utils,
+  citation,
+  head,
+  tail,
+  toBibtex,
+  zip
+)
+importFrom(yaml,
+  read_yaml,
+  write_yaml
+)
