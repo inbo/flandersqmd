@@ -1,7 +1,8 @@
 #' Create a template for a `flandersqmd` website
 #'
 #' @param path The folder in which to create the folder containing the website.
-#'  Defaults to the current working directory.
+#'  Defaults to the current working directory, or folder `source` resp. `inst`
+#'  in a `checklist::checklist` project resp. package.
 #'  It also creates an RStudio project file in the website folder.
 #'  When ran from RStudio, the project will be opened automatically in a new
 #'  session.

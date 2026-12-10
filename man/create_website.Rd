@@ -8,7 +8,8 @@ create_website(path = ".", websitename, version = "main")
 }
 \arguments{
 \item{path}{The folder in which to create the folder containing the website.
-Defaults to the current working directory.
+Defaults to the current working directory, or folder \code{source} resp. \code{inst}
+in a \code{checklist::checklist} project resp. package.
 It also creates an RStudio project file in the website folder.
 When ran from RStudio, the project will be opened automatically in a new
 session.}
