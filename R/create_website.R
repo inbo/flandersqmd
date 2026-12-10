@@ -140,8 +140,10 @@ create_website <- function(path = ".", websitename, version = "main") {
     "  navbar:",
     "    pinned: true",
     "    right:",
-    "    - icon: mastodon",
-    "      href: https://mastodon.online/&#64;inbo",
+    "    - icon: linkedin",
+    "      href: https://www.linkedin.com/company/inbo-research-institute-for-nature-and-forest/",
+    "    - icon: bluesky",
+    "      href: https://bsky.app/profile/inbo.be",
     "    - icon: facebook",
     "      href: https://www.facebook.com/INBOVlaanderen/"
   ) -> yaml
