@@ -1,3 +1,7 @@
+# flandersqmd 0.0.6
+
+* Add `create_website()`.
+
 # flandersqmd 0.0.5
 
 * Fix `inbo_website()`.

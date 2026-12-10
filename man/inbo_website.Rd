@@ -14,6 +14,7 @@ Render the report into a zip file for the INBO website
 }
 \seealso{
 Other utils:
-\code{\link[=create_report]{create_report()}}
+\code{\link[=create_report]{create_report()}},
+\code{\link[=create_website]{create_website()}}
 }
 \concept{utils}
