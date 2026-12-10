@@ -166,6 +166,20 @@ create_website <- function(path = ".", websitename, version = "main") {
       paste0("          url: https://github.com/inbo/", repo_name, "/issues")
     )
   }
+  if (website_type == "footer colophon"){
+    yaml <- c(
+      yaml,
+      "  sidebar:",
+      sprintf(
+        "    logo: _extensions/inbo/flandersqmd-website/img/inbo-logo-%s.svg",
+        ifelse(lang == "nl-BE", "nl", "en")
+      ),
+      sprintf(
+        "    logo-href: https://www.vlaanderen.be/inbo/",
+        ifelse(lang == "nl-BE", "", "en-gb")
+      )
+    )
+  }
 
   dir_create(path(path, websitename))
   writeLines(yaml, path(path, websitename, "_quarto.yml"))
